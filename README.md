@@ -1,47 +1,56 @@
-# 🌌 Zenith Neural-Insight 🧠
+# Zenith Neural-Insight
 
-The Intersection of Physics-Driven Design & AI-Powered Human Analytics.
+A browser-based HUD experiment that combines face/iris tracking with speech signals in a physics-style interface.
 
-## 🏗️ System Architecture
+**Live demo:** https://zenith-neural-insight.vercel.app/
 
-The following diagram illustrates the high-performance pipeline used for real-time behavior analysis without blocking the UI thread.
+> The demo asks for camera and microphone permission when you start the analysis. Use a desktop browser for the best experience.
 
-```mermaid
-graph TD
-    subgraph Input Layer
-        A[User Camera Feed] --> B[Video Processor]
-        C[Microphone Feed] --> D[Audio Stream]
-    end
+## Features
 
-    subgraph Neural Processing Core [TensorFlow.js / MediaPipe]
-        B --> E[Face Mesh Estimator]
-        E --> F[Iris Tracking & Gaze Analysis]
-        E --> G[Emotion & Posture Indicators]
-        D --> H[Web Speech NLP Engine]
-        H --> I[Filler Word Recognition]
-    end
+- Face mesh and iris overlay using MediaPipe FaceMesh (loaded from CDN)
+- Eye-contact and gaze indicators from facial landmarks
+- Filler-word detection using the Web Speech API where the browser supports it
+- Live HUD metrics and stability charts (React + Recharts)
+- Hidden "Zenith Mode": type `zenith` anywhere in the app to toggle the physics layer
+- Session report after stopping an analysis
 
-    subgraph Analytics Fuse
-        F --> J[Confidence Logic Engine]
-        G --> J
-        I --> J
-        J --> K[Real-time Data Stream]
-    end
+## How to use
 
-    subgraph UI Layer [60 FPS Render]
-        K --> L[React HUD State]
-        L --> M[Face Mesh Overlay]
-        L --> N[Metric Gauges & Meters]
-        L --> O[Stability Graphs]
-    end
+1. Open the live demo.
+2. Click **START ANALYSIS** and allow camera/microphone access.
+3. Watch the HUD overlay and metrics update in real time.
+4. Type `zenith` to toggle Zenith Mode.
+5. Stop the session to see the report.
+
+## Tech stack
+
+- React 19 + TypeScript + Vite
+- Tailwind CSS (CDN)
+- MediaPipe FaceMesh, Camera Utils and Drawing Utils (CDN)
+- Web Speech API (browser dependent)
+- Recharts, Lucide icons
+
+## Run locally
+
+```bash
+npm install
+npm run dev
 ```
 
-### Technical Detail: The Pipeline
-1. **Frame Capture**: Camera frames are captured at 30-60 FPS via the `Camera Utils` library.
-2. **Landmark Detection**: MediaPipe's `FaceMesh` (running on WebGL via TensorFlow.js) extracts 478 3D facial landmarks.
-3. **Gaze Calculation**: The relative position of the irises (landmarks 468-477) is compared against the eye frame to determine gaze focus.
-4. **Vocal Processing**: The `Web Speech API` processes interim audio transcripts to identify specific linguistic patterns (fillers).
-5. **State Synchronization**: All metrics are aggregated into a single React state object, triggering atomic updates to the high-tech SVG/Canvas HUD components.
+Then open the local URL Vite prints. For a production build:
 
----
-*Developed by Touseef Panjtan | Alias: Orewa_Zenith*
+```bash
+npm run build
+npm run preview
+```
+
+## Privacy
+
+Camera and microphone access is requested by the browser only after you start the analysis, and the face-tracking runs in the browser via MediaPipe. Review the code before using it with sensitive data, and note that some dependencies may contact external services depending on how you deploy it.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+Developed by Touseef Panjtan (Orewa_Zenith).

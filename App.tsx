@@ -59,7 +59,7 @@ const App: React.FC = () => {
       {appState === AnalysisState.READY && (
         <div className="relative z-10 flex flex-col items-center justify-center h-full space-y-12 animate-in fade-in duration-1000">
           <div className="text-center space-y-4">
-            <h1 className="text-7xl md:text-8xl font-black tracking-tighter glitch-text tech-flicker">
+            <h1 className="text-4xl sm:text-6xl md:text-8xl font-black tracking-tighter glitch-text tech-flicker px-4">
               ZENITH NEURAL-VISION
             </h1>
             <div className="flex items-center justify-center space-x-4 opacity-70">
