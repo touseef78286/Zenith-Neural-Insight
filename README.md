@@ -38,6 +38,8 @@ npm install
 npm run dev
 ```
 
+If you use the Gemini-powered features, copy `.env.example` to `.env.local` and set your own `GEMINI_API_KEY`.
+
 Then open the local URL Vite prints. For a production build:
 
 ```bash
